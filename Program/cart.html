@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Peminjaman | HikeRent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/cart.css"><script src="js/data.js" defer></script><script src="js/transaction.js" defer></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">▲</span> Hike<span>Rent</span></a><nav class="main-nav"><a href="index.html">Home</a><a href="index.html#catalog">Katalog</a><a href="index.html#about">Tentang</a></nav><div class="header-actions"><a class="cart-pill active-pill" href="cart.html">Keranjang <span id="cart-count">0</span></a></div></header>
+<main class="page-wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Keranjang peminjaman</div>
+  <div class="section-heading compact-heading"><div><p class="eyebrow orange-text">PESANANMU</p><h1>Keranjang peminjaman</h1><p class="muted">Periksa kembali barang sebelum membuat kode peminjaman.</p></div></div>
+  <div class="cart-layout">
+    <section class="panel"><div class="panel-title"><h2>Daftar barang</h2><span class="muted" id="cart-subtitle">0 barang</span></div><div id="cart-items"></div></section>
+    <aside class="panel summary-panel"><h2>Ringkasan sewa</h2><div class="summary-line"><span>Jumlah jenis barang</span><strong id="summary-items">0</strong></div><div class="summary-line"><span>Estimasi per hari</span><strong id="summary-total">Rp0</strong></div><p class="notice">Durasi dan biaya akhir akan dikonfirmasi bersama admin.</p><button class="btn btn-orange btn-block" id="show-checkout">Lanjutkan peminjaman →</button></aside>
+  </div>
+  <section class="panel checkout-panel hidden" id="checkout-panel">
+    <div class="panel-title"><div><p class="eyebrow orange-text">LANGKAH TERAKHIR</p><h2>Data peminjam</h2></div></div>
+    <form id="checkout-form" class="form-grid">
+      <label>Nama lengkap<input name="name" required placeholder="Nama peminjam"></label>
+      <label>Nomor WhatsApp<input name="phone" required type="tel" placeholder="08xxxxxxxxxx"></label>
+      <label>Tanggal mulai<input name="startDate" required type="date"></label>
+      <label>Tanggal selesai<input name="endDate" required type="date"></label>
+      <label class="full-field">Catatan (opsional)<textarea name="notes" rows="3" placeholder="Catatan tambahan untuk admin"></textarea></label>
+      <button class="btn btn-orange full-field" type="submit">Buat kode peminjaman</button>
+    </form>
+    <div id="order-result" class="order-result hidden"></div>
+  </section>
+</main>
+<footer class="site-footer"><a class="brand brand-light" href="index.html">▲ Hike<span>Rent</span></a><p>Teman sewa perlengkapan untuk petualanganmu.</p><small>© 2026 HikeRent.</small></footer>
+</body></html>
