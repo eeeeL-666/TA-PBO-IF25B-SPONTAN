@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | HikeRent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css"><script src="js/data.js" defer></script><script src="js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand brand-light" href="index.html"><span class="brand-mark">▲</span> Hike<span>Rent</span></a>
+    <p class="sidebar-label">MENU UTAMA</p>
+    <a class="sidebar-link active" href="admin.html">▦ &nbsp; Dashboard</a>
+    <a class="sidebar-link" href="#manage-products">▣ &nbsp; Kelola katalog</a>
+    <a class="sidebar-link" href="#search-order">⌕ &nbsp; Cari pesanan</a>
+    <a class="sidebar-link" href="#recent-orders">▤ &nbsp; Riwayat pesanan</a>
+    <a class="sidebar-link" href="index.html">↗ &nbsp; Lihat website</a>
+    <div class="sidebar-bottom">ADMIN PANEL<br><small>HikeRent • Prototype</small></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar"><div><p class="eyebrow orange-text">PENGELOLAAN PENYEWAAN</p><h1>Dashboard</h1></div><div class="admin-user"><span class="avatar">A</span><span>Admin HikeRent</span></div></header>
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total barang</span><strong id="stat-products">8</strong><small>Dalam katalog demo</small></article>
+      <article class="stat-card"><span>Total peminjaman</span><strong id="stat-orders">0</strong><small>Data pada perangkat ini</small></article>
+      <article class="stat-card"><span>Menunggu konfirmasi</span><strong id="stat-pending">0</strong><small>Status pending</small></article>
+      <article class="stat-card"><span>Sudah dikonfirmasi</span><strong id="stat-confirmed">0</strong><small>Status confirmed</small></article>
+    </section>
+    <section class="panel product-admin-panel" id="manage-products">
+      <div class="panel-title"><div><p class="eyebrow orange-text">KONTROL KATALOG</p><h2>Kelola perlengkapan</h2><p class="muted">Hanya admin yang mengelola data barang pada prototype ini.</p></div><button class="btn btn-orange" id="new-product-btn" type="button">＋ Tambah barang</button></div>
+      <form id="product-form" class="form-grid hidden">
+        <input type="hidden" name="id">
+        <label>Nama barang<input name="name" required maxlength="60" placeholder="Contoh: Tenda Dome 4P"></label>
+        <label>Kategori<select name="category" required><option value="Tenda">Tenda</option><option value="Carrier">Carrier</option><option value="Tidur">Peralatan tidur</option><option value="Masak">Alat masak</option><option value="Lainnya">Lainnya</option></select></label>
+        <label>Harga sewa per hari (Rp)<input name="price" type="number" min="1" required placeholder="75000"></label>
+        <label>Stok barang<input name="stock" type="number" min="0" required placeholder="5"></label>
+        <label class="full-field">URL gambar barang<input name="image" type="url" required placeholder="https://...jpg"><small class="muted">Untuk prototype gunakan URL gambar yang dapat diakses publik.</small></label>
+        <label>Kapasitas<input name="capacity" placeholder="4 orang"></label>
+        <label>Berat<input name="weight" placeholder="2,5 kg"></label>
+        <label>Material<input name="material" placeholder="Polyester"></label>
+        <label class="full-field">Deskripsi<textarea name="description" rows="3" placeholder="Deskripsi perlengkapan"></textarea></label>
+        <div class="full-field form-actions"><button class="btn btn-orange" type="submit">Simpan barang</button><button class="btn btn-ghost cancel-product" type="button">Batal</button></div>
+      </form>
+      <div id="product-admin-list" class="product-admin-list"></div>
+    </section>
+    <section class="panel admin-search-panel" id="search-order">
+      <div class="panel-title"><div><p class="eyebrow orange-text">CEK TRANSAKSI CUSTOMER</p><h2>Cari kode peminjaman</h2></div></div>
+      <form id="admin-search-form" class="admin-search-form"><input id="order-code" placeholder="Contoh: HIK-2026-ABC123" autocomplete="off"><button class="btn btn-orange" type="submit">⌕ Cari pesanan</button></form>
+      <div id="search-result" class="search-result muted">Masukkan kode peminjaman dari customer untuk melihat detail pesanannya.</div>
+    </section>
+    <section class="panel" id="recent-orders"><div class="panel-title"><div><p class="eyebrow orange-text">AKTIVITAS TERBARU</p><h2>Pesanan terbaru</h2></div></div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Customer</th><th>Tanggal mulai</th><th>Total estimasi</th><th>Status</th></tr></thead><tbody id="orders-table"><tr><td colspan="5" class="table-empty">Belum ada pesanan pada perangkat ini.</td></tr></tbody></table></div></section>
+    <p class="admin-disclaimer">Prototype frontend: katalog dan pesanan tersimpan di localStorage browser yang sama. Belum ada autentikasi admin sungguhan dan belum terhubung ke database online.</p>
+  </main>
+</body></html>
