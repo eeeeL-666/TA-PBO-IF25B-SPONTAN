@@ -60,3 +60,20 @@
         <div class="cg-overlay" id="cg-overlay"></div>
 
         <div class="cg-main">
+    <!-- Toolbar: pencarian, jumlah hasil, urutkan -->
+          <div class="cg-toolbar">
+            <form class="cg-search" id="cg-search-form" role="search" onsubmit="return false">
+              <span class="cg-search-ico" aria-hidden="true"></span>
+              <label class="sr-only" for="cg-search">Cari produk</label>
+              <input class="cg-search-input" id="cg-search" type="search" placeholder="Cari produk, mis. tenda atau headlamp" autocomplete="off">
+              <button class="cg-search-clear" id="cg-search-clear" type="button" aria-label="Hapus pencarian" hidden>&times;</button>
+            </form>
+            <div class="cg-toolbar-row">
+              <button class="btn btn-dark btn-sm cg-filter-open" id="cg-filter-open" type="button">Filter</button>
+              <p class="cg-count" id="cg-count" aria-live="polite"></p>
+              <div class="cg-sort">
+                <label for="cg-sort">Urutkan</label>
+                <select class="select" id="cg-sort"></select>
+              </div>
+            </div>
+          </div>
